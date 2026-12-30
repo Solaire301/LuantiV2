@@ -1,0 +1,27 @@
+diff --git a/src/client/game.cpp b/src/client/game.cpp
+index 046dfc7..8e115d4 100644
+--- a/src/client/game.cpp
++++ b/src/client/game.cpp
+@@ -99,9 +99,9 @@ class GameGlobalShaderUniformSetter : public IShaderUniformSetter
+ 	CachedPixelShaderSetting<float> m_bloom_strength_pixel{"bloomStrength"};
+ 	CachedPixelShaderSetting<float> m_bloom_radius_pixel{"bloomRadius"};
+ 	CachedPixelShaderSetting<float> m_saturation_pixel{"saturation"};
+-	CachedPixelShaderSetting<float> m_dither_strength_pixel{"ditherStrength"};
+-	CachedPixelShaderSetting<float> m_ca_strength_pixel{"caStrength"};
+-	CachedPixelShaderSetting<float> m_ca_pulse_pixel{"caPulse"};
++	CachedPixelShaderSetting<float> m_dither_strength_pixel{"dither_strength"};
++	CachedPixelShaderSetting<float> m_ca_strength_pixel{"ca_strength"};
++	CachedPixelShaderSetting<float> m_ca_pulse_pixel{"ca_pulse"};
+ 	bool m_volumetric_light_enabled;
+ 	CachedPixelShaderSetting<float, 3>
+ 		m_sun_position_pixel{"sunPositionScreen"};
+@@ -1446,8 +1446,7 @@ void Game::processKeyInput()
+ 			toggleAutoforward();
+ 	} else if (wasKeyDown(KeyType::INVENTORY)) {
+ 		m_game_formspec.showPlayerInventory(nullptr);
+-	} else if (!(g_settings->getBool("standalone_mode") ||
+-			g_settings->getBool("akathisie_mode")) && input->cancelPressed()) {
++	} else if (input->cancelPressed()) {
+ #ifdef __ANDROID__
+ 		m_android_chat_open = false;
+ #endif

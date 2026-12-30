@@ -1,0 +1,4 @@
+# Generated for the @GAME_PACKAGE_NAME@ standalone package.
+standalone_mode = true
+standalone_gameid = @GAME_PACKAGE_ID@
+standalone_worldname = @GAME_PACKAGE_WORLD_NAME@
